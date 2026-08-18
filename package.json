@@ -1,0 +1,19 @@
+{
+  "name": "student-records-blockchain",
+  "version": "1.0.0",
+  "description": "Student Records Ledger static Ethereum dApp",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "compile": "node compile.js",
+    "start": "npx http-server . -p 8080",
+    "dev": "npx http-server . -p 8080",
+    "server": "npm --prefix backend run start"
+  },
+  "dependencies": {
+    "solc": "^0.8.19"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>University Dashboard — Student Records Ledger</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SR</span>
+      Student Records Ledger
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="university.html">University</a>
+      <a href="student.html">Student</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span id="wallet-chip" class="wallet-chip">
+        <span class="dot"></span>
+        <span>Not connected</span>
+      </span>
+
+      <button
+        id="connect-btn"
+        type="button"
+        class="btn btn-brass">
+        Connect MetaMask
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+<section class="dash-header">
+
+  <div class="container">
+
+    <div class="hero-eyebrow">
+      University issuer console
+    </div>
+
+    <h1>
+      Issue and manage academic records
+    </h1>
+
+    <p class="lead">
+      Add a student's academic record, upload their certificate,
+      and seal its SHA-256 fingerprint on-chain in a single transaction.
+    </p>
+
+    <div class="stat-row">
+
+      <div class="stat-pill">
+        <span id="stat-total" class="stat-num">—</span>
+        <span class="stat-label">
+          Records issued (all universities)
+        </span>
+      </div>
+
+      <div class="stat-pill">
+        <span id="stat-network" class="stat-num">—</span>
+        <span class="stat-label">
+          Network status
+        </span>
+      </div>
+
+      <div class="stat-pill">
+        <span id="stat-db" class="stat-num">—</span>
+        <span class="stat-label">
+          Database records
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="dash-body">
+
+  <div class="container">
+
+    <div id="global-alert"></div>
+
+    <div class="dash-grid">
+
+      <!-- =====================================================
+           LEFT COLUMN
+           ===================================================== -->
+
+      <div>
+
+        <div class="card">
+
+          <div class="card-head">
+
+            <h3>
+              Add academic record &amp; issue certificate
+            </h3>
+
+            <span class="card-note">
+              writes to blockchain
+            </span>
+
+          </div>
+
+
+          <div id="form-alert"></div>
+
+
+          <!-- IMPORTANT:
+               Prevent normal browser form navigation/reload.
+               university.js will handle the submit event.
+          -->
+
+          <form
+            id="issue-form"
+            onsubmit="event.preventDefault();"
+          >
+
+            <!-- Student ID + Student Name -->
+
+            <div class="field-row">
+
+              <div class="field">
+
+                <label for="studentId">
+                  Student ID
+                </label>
+
+                <input
+                  type="text"
+                  id="studentId"
+                  placeholder="KL2026CSE001"
+                  required
+                />
+
+              </div>
+
+
+              <div class="field">
+
+                <label for="studentName">
+                  Student name
+                </label>
+
+                <input
+                  type="text"
+                  id="studentName"
+                  placeholder="Rahul Kumar"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- University -->
+
+            <div class="field">
+
+              <label for="universityName">
+                University
+              </label>
+
+              <input
+                type="text"
+                id="universityName"
+                placeholder="KL University"
+                required
+              />
+
+            </div>
+
+
+            <!-- Degree + Course -->
+
+            <div class="field-row">
+
+              <div class="field">
+
+                <label for="degree">
+                  Degree
+                </label>
+
+                <input
+                  type="text"
+                  id="degree"
+                  placeholder="B.Tech Computer Science and Engineering"
+                  required
+                />
+
+              </div>
+
+
+              <div class="field">
+
+                <label for="courseName">
+                  Course / branch
+                </label>
+
+                <input
+                  type="text"
+                  id="courseName"
+                  placeholder="Computer Science and Engineering"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- Graduation + CGPA -->
+
+            <div class="field-row">
+
+              <div class="field">
+
+                <label for="gradYear">
+                  Graduation year
+                </label>
+
+                <input
+                  type="number"
+                  id="gradYear"
+                  placeholder="2026"
+                  min="1950"
+                  max="2100"
+                  required
+                />
+
+              </div>
+
+
+              <div class="field">
+
+                <label for="cgpa">
+                  CGPA
+                </label>
+
+                <input
+                  type="number"
+                  id="cgpa"
+                  placeholder="8.7"
+                  step="0.1"
+                  min="0"
+                  max="10"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- Certificate ID -->
+
+            <div class="field">
+
+              <label for="certificateId">
+                Certificate ID
+              </label>
+
+              <input
+                type="text"
+                id="certificateId"
+                placeholder="CERT-001"
+                required
+              />
+
+              <div class="hint">
+                Must be unique — the contract rejects duplicate certificate IDs.
+              </div>
+
+            </div>
+
+
+            <!-- Certificate file -->
+
+            <div class="field">
+
+              <label for="certificateFile">
+                Certificate file (PDF or image)
+              </label>
+
+              <input
+                type="file"
+                id="certificateFile"
+                accept=".pdf,.png,.jpg,.jpeg"
+                required
+              />
+
+              <div
+                class="hint"
+                id="hash-preview">
+              </div>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn btn-brass btn-block">
+
+              Compute hash &amp; issue on-chain
+
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           RIGHT COLUMN
+           ===================================================== -->
+
+      <div>
+
+        <div class="card">
+
+          <div class="card-head">
+
+            <h3>
+              Records issued by this wallet
+            </h3>
+
+            <button
+              id="refresh-btn"
+              type="button"
+              class="btn btn-outline"
+              style="padding:6px 14px; font-size:0.8rem;">
+
+              Refresh
+
+            </button>
+
+          </div>
+
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Certificate ID
+                  </th>
+
+                  <th>
+                    Student
+                  </th>
+
+                  <th>
+                    Degree
+                  </th>
+
+                  <th class="mono">
+                    Tx / Hash
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody id="records-body">
+
+                <tr class="empty-row">
+
+                  <td colspan="4">
+                    Connect your wallet to load records.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     SUCCESS MODAL
+     ========================================================= -->
+
+<div
+  class="modal-backdrop"
+  id="success-modal"
+>
+
+  <div class="modal">
+
+    <div class="seal seal-verified">
+      Sealed<br />
+      On-Chain
+    </div>
+
+    <h3>
+      Certificate issued
+    </h3>
+
+    <p>
+      The record and certificate hash have been written to the blockchain.
+    </p>
+
+    <div
+      class="result-details text-center"
+      id="modal-details">
+    </div>
+
+    <div class="modal-actions">
+
+      <button
+        type="button"
+        class="btn btn-brass"
+        id="modal-close">
+
+        Done
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="site-footer">
+
+  <div class="container">
+
+    <span>
+      Student Records Ledger — university console
+    </span>
+
+    <span class="mono">
+      All writes require an authorized issuer wallet
+    </span>
+
+  </div>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+
+<script src="js/blockchain.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/university.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Dashboard — Student Records Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SR</span>
+      Student Records Ledger
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="university.html">University</a>
+      <a href="student.html">Student</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span id="wallet-chip" class="wallet-chip"><span class="dot"></span><span>Not connected</span></span>
+      <button id="connect-btn" class="btn btn-brass">Connect MetaMask</button>
+    </div>
+  </div>
+</header>
+
+<section class="dash-header">
+  <div class="container">
+    <div class="hero-eyebrow">Student view</div>
+    <h1>Your academic records</h1>
+    <p class="lead">Look up a record by Certificate ID to view its details, the transaction that sealed it, and a shareable QR code.</p>
+  </div>
+</section>
+
+<section class="dash-body">
+  <div class="container">
+    <div id="global-alert"></div>
+
+    <div class="dash-grid">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Look up a certificate</h3>
+            <span class="card-note">read-only, no gas</span>
+          </div>
+          <div id="lookup-alert"></div>
+          <form id="lookup-form">
+            <div class="field">
+              <label for="lookupId">Certificate ID</label>
+              <input type="text" id="lookupId" placeholder="CERT-001" required />
+            </div>
+            <button type="submit" id="lookup-btn" class="btn btn-brass btn-block">Fetch record</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card hidden" id="record-card">
+          <div class="card-head">
+            <h3>Record details</h3>
+            <span id="record-badge" class="badge badge-verified">On-chain</span>
+          </div>
+          <div class="result-details">
+            <dl id="record-details"></dl>
+          </div>
+        </div>
+
+        <div class="card hidden" id="qr-card">
+          <div class="card-head">
+            <h3>Share for verification</h3>
+            <span class="card-note">scan or copy link</span>
+          </div>
+          <div class="qr-block">
+            <div class="qr-canvas-wrap" id="qr-canvas"></div>
+            <div class="qr-link" id="qr-link"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Student Records Ledger — student view</span>
+    <span class="mono">Read-only, works without connecting a wallet</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/blockchain.js"></script>
+<script src="js/app.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

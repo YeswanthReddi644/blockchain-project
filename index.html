@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Records Ledger — Blockchain Academic Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SR</span>
+      Student Records Ledger
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="university.html">University</a>
+      <a href="student.html">Student</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">On-chain academic records</div>
+    <h1>Blockchain-Driven Student Records Management</h1>
+    <p class="hero-sub">Promoting trust, transparency, and global academic mobility — every certificate a university issues is fingerprinted and sealed on-chain, so anyone, anywhere, can check it hasn't been altered.</p>
+    <div class="hero-actions">
+      <a href="university.html" class="btn btn-brass">Issue a certificate</a>
+      <a href="verify.html" class="btn btn-outline">Verify a certificate</a>
+    </div>
+
+    <div class="role-grid">
+      <a href="university.html" class="role-card">
+        <span class="role-index">01 / University</span>
+        <h3>Issue records</h3>
+        <p>Connect your institutional wallet, add a student's academic record, and seal the certificate hash on-chain.</p>
+        <span class="go">Open dashboard →</span>
+      </a>
+      <a href="student.html" class="role-card">
+        <span class="role-index">02 / Student</span>
+        <h3>Hold your record</h3>
+        <p>View your issued certificates, the transaction that sealed them, and generate a QR code to share with anyone.</p>
+        <span class="go">Open dashboard →</span>
+      </a>
+      <a href="verify.html" class="role-card">
+        <span class="role-index">03 / Verifier</span>
+        <h3>Check authenticity</h3>
+        <p>Employers, universities, or agencies can upload a certificate and confirm it matches the record on-chain.</p>
+        <span class="go">Open verifier →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container">
+    <div class="how-head">
+      <div class="hero-eyebrow">How the ledger protects a certificate</div>
+      <h2>From issued PDF to a tamper-evident fingerprint</h2>
+      <p style="color: var(--muted-on-parchment); max-width: 56ch;">
+        The certificate file itself never touches the blockchain — only a
+        SHA-256 fingerprint of it does. Change a single character in the
+        document and the fingerprint changes completely, which is what
+        makes tampering instantly detectable.
+      </p>
+    </div>
+
+    <div class="ledger-flow">
+      <div class="ledger-step">
+        <span class="step-no">01</span>
+        <h4>University issues</h4>
+        <p>A university enters the student's academic details and uploads the certificate file.</p>
+      </div>
+      <div class="ledger-step">
+        <span class="step-no">02</span>
+        <h4>Browser hashes it</h4>
+        <p>The browser computes a SHA-256 hash of the file locally — no server ever sees the document.</p>
+      </div>
+      <div class="ledger-step">
+        <span class="step-no">03</span>
+        <h4>Hash is sealed on-chain</h4>
+        <p>The hash, certificate ID, and student details are written to the smart contract in one transaction.</p>
+      </div>
+      <div class="ledger-step">
+        <span class="step-no">04</span>
+        <h4>Anyone can verify</h4>
+        <p>A verifier re-hashes the certificate they were given and compares it against the sealed hash — match or no match.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Student Records Ledger — academic demonstration project</span>
+    <span class="mono">No backend · No database · Direct-to-blockchain</span>
+  </div>
+</footer>
+
+</body>
+</html>

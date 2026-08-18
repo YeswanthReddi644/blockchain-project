@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verify Certificate — Student Records Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SR</span>
+      Student Records Ledger
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="university.html">University</a>
+      <a href="student.html">Student</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span id="wallet-chip" class="wallet-chip"><span class="dot"></span><span>Not connected</span></span>
+    </div>
+  </div>
+</header>
+
+<section class="dash-header">
+  <div class="container">
+    <div class="hero-eyebrow">For employers, universities &amp; agencies</div>
+    <h1>Verify a certificate</h1>
+    <p class="lead">Enter the Certificate ID and upload the file you were given. We recompute its fingerprint locally and compare it with what the issuing university sealed on-chain — no wallet connection needed.</p>
+  </div>
+</section>
+
+<section class="dash-body">
+  <div class="container">
+    <div id="global-alert"></div>
+
+    <div class="dash-grid">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Certificate to verify</h3>
+            <span class="card-note">read-only, no gas</span>
+          </div>
+          <div id="form-alert"></div>
+          <form id="verify-form">
+            <div class="field">
+              <label for="certId">Certificate ID</label>
+              <input type="text" id="certId" placeholder="CERT-001" required />
+            </div>
+            <div class="field">
+              <label for="certFile">Certificate file</label>
+              <input type="file" id="certFile" accept=".pdf,.png,.jpg,.jpeg" required />
+              <div class="hint" id="hash-preview"></div>
+            </div>
+            <button type="submit" id="verify-btn" class="btn btn-brass btn-block">Verify certificate</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div id="result-wrap" class="hidden"></div>
+        <div class="card" style="margin-top:0;" id="placeholder-card">
+          <p style="margin:0; color: var(--muted-on-parchment);">Results will appear here once you submit a Certificate ID and file on the left.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Student Records Ledger — verifier view</span>
+    <span class="mono">Hashing happens entirely in your browser</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/blockchain.js"></script>
+<script src="js/app.js"></script>
+<script src="js/verify.js"></script>
+</body>
+</html>
